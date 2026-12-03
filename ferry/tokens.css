@@ -1,0 +1,174 @@
+/*
+Ferry / Copyright (c) 2026 Dumix
+MIT License
+
+Copyright (c) 2026 Dumix
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+/* Ferry — generated from tokens.json. 不要手改：改 tokens.json 后重新生成。
+   主题：默认跟随系统；<html data-theme="light|dark"> 可强制指定。 */
+
+:root {
+  /* 间距 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+  /* 圆角 */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  /* 尺寸 */
+  --container: 1200px;
+  --measure: 68ch;
+  --hit-target: 44px;
+  --control-sm: 32px;
+  --control-md: 40px;
+  --control-lg: 44px;
+  --row-compact: 36px;
+  --row-default: 44px;
+  --row-comfortable: 52px;
+  /* 时长 */
+  --duration-instant: 100ms;
+  --duration-quick: 180ms;
+  --duration-calm: 280ms;
+  /* 曲线 */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-linear: linear;
+  /* 断点（媒体查询里请直接写数值） */
+  --bp-sm: 640px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1440px;
+  /* 层级 */
+  --z-base: 0;
+  --z-sticky: 100;
+  --z-dropdown: 200;
+  --z-overlay: 300;
+  --z-toast: 400;
+  /* 字体 */
+  --font-serif: "Newsreader", "Noto Serif SC", "Songti SC", Georgia, serif;
+  --font-sans: "Hanken Grotesk", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --paper: #f6f3ee;
+  --paper-raised: #fffdf9;
+  --paper-sunk: #ece7df;
+  --line: #ddd6cb;
+  --line-strong: #8a8175;
+  --ink: #1c1a17;
+  --ink-muted: #5e574d;
+  --signal: #c2401d;
+  --on-signal: #fffdf9;
+  --signal-soft: #f9e3da;
+  --moss: #3d6847;
+  --ochre: #8a5f00;
+  --danger: #a3182c;
+  --focus: var(--signal);
+  --chart-1: #c2401d;
+  --chart-2: #2f5d8a;
+  --chart-3: #3d6847;
+  --chart-4: #a8790a;
+  --chart-5: #7c4a72;
+  --chart-6: #5a6e78;
+  --shadow-1: 0 0 0 1px rgba(28,26,23,0.06), 0 1px 2px rgba(28,26,23,0.06);
+  --shadow-2: 0 0 0 1px rgba(28,26,23,0.06), 0 4px 8px -2px rgba(28,26,23,0.08), 0 12px 24px -8px rgba(28,26,23,0.10);
+  --shadow-3: 0 0 0 1px rgba(28,26,23,0.08), 0 24px 48px -12px rgba(28,26,23,0.22);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #161513;
+    --paper-raised: #201e1b;
+    --paper-sunk: #0f0e0d;
+    --line: #34312c;
+    --line-strong: #6f685e;
+    --ink: #f2eee7;
+    --ink-muted: #a9a196;
+    --signal: #ef7a52;
+    --on-signal: #161513;
+    --signal-soft: #3b1a10;
+    --moss: #8cc199;
+    --ochre: #e2b04f;
+    --danger: #ffb3b0;
+    --focus: var(--signal);
+    --chart-1: #ef7a52;
+    --chart-2: #7fb0e0;
+    --chart-3: #8cc199;
+    --chart-4: #e2b04f;
+    --chart-5: #d39ac6;
+    --chart-6: #a3b4bc;
+    --shadow-1: 0 0 0 1px rgba(242,238,231,0.08), 0 1px 2px rgba(0,0,0,0.4);
+    --shadow-2: 0 0 0 1px rgba(242,238,231,0.08), 0 4px 8px -2px rgba(0,0,0,0.5), 0 12px 24px -8px rgba(0,0,0,0.5);
+    --shadow-3: 0 0 0 1px rgba(242,238,231,0.10), 0 24px 48px -12px rgba(0,0,0,0.7);
+  }
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #161513;
+  --paper-raised: #201e1b;
+  --paper-sunk: #0f0e0d;
+  --line: #34312c;
+  --line-strong: #6f685e;
+  --ink: #f2eee7;
+  --ink-muted: #a9a196;
+  --signal: #ef7a52;
+  --on-signal: #161513;
+  --signal-soft: #3b1a10;
+  --moss: #8cc199;
+  --ochre: #e2b04f;
+  --danger: #ffb3b0;
+  --focus: var(--signal);
+  --chart-1: #ef7a52;
+  --chart-2: #7fb0e0;
+  --chart-3: #8cc199;
+  --chart-4: #e2b04f;
+  --chart-5: #d39ac6;
+  --chart-6: #a3b4bc;
+  --shadow-1: 0 0 0 1px rgba(242,238,231,0.08), 0 1px 2px rgba(0,0,0,0.4);
+  --shadow-2: 0 0 0 1px rgba(242,238,231,0.08), 0 4px 8px -2px rgba(0,0,0,0.5), 0 12px 24px -8px rgba(0,0,0,0.5);
+  --shadow-3: 0 0 0 1px rgba(242,238,231,0.10), 0 24px 48px -12px rgba(0,0,0,0.7);
+}
+
+/* 文字样式 */
+.fy-text-display-xl { font-family: var(--font-serif); font-size: 72px; line-height: 1.0; font-weight: 500; letter-spacing: -0.02em; }
+.fy-text-display-l { font-family: var(--font-serif); font-size: 48px; line-height: 1.05; font-weight: 500; letter-spacing: -0.015em; }
+.fy-text-heading-1 { font-family: var(--font-serif); font-size: 32px; line-height: 1.2; font-weight: 500; }
+.fy-text-heading-2 { font-family: var(--font-sans); font-size: 22px; line-height: 1.35; font-weight: 600; }
+.fy-text-heading-3 { font-family: var(--font-sans); font-size: 18px; line-height: 1.45; font-weight: 600; }
+.fy-text-body { font-family: var(--font-sans); font-size: 16px; line-height: 1.75; font-weight: 400; }
+.fy-text-body-s { font-family: var(--font-sans); font-size: 14px; line-height: 1.7; font-weight: 400; }
+.fy-text-label { font-family: var(--font-sans); font-size: 13px; line-height: 1.4; font-weight: 500; }
+.fy-text-code { font-family: var(--font-mono); font-size: 14px; line-height: 1.6; font-weight: 400; }

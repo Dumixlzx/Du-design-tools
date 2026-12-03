@@ -2,6 +2,15 @@
 
 面向网页与产品设计的交互创作工具集。这里收录可直接体验、可拆解、可交给 AI 再创作的设计素材。
 
+## 工具导航
+
+| 工具 | 方向 | 入口 |
+| --- | --- | --- |
+| Interaction Lab | 独立交互演示与 AI 提示词，适合自由创作 | [单文件实验室](./interaction-lab.html) |
+| Ferry（渡） | 独立网页视觉设计语言与 CSS 组件，适合统一项目风格 | [设计系统](./ferry/) · [组件预览](./ferry/index.html) |
+
+二者可独立使用，也可以自由搭配，不互相绑定。
+
 ## Interaction Lab · 交互手感实验室
 
 一座可以离线运行的网页交互实验室，包含 **24 个可操作的交互演示**和 **72 条中文 AI 提示词**。每个效果都可以作为实际项目的创作起点，而不是固定设计标准。
@@ -43,8 +52,36 @@
 
 两项玻璃折射演示使用 WebGL2；不支持时显示替代背景。可变字体演示的连续字重效果取决于浏览器可用的字体。
 
+## Ferry（渡） · 设计系统
+
+纸与墨为主，一点朱红：Ferry 提供独立的视觉设计语言、深浅主题、设计 token 和 13 个纯 CSS 组件。它不是 Interaction Lab 的主题，也不是对交互配方的验收规范。
+
+- [Ferry 使用指南](./ferry/README.md)：文件导航与 CSS 引入方式。
+- [DESIGN.md](./ferry/DESIGN.md)：核心视觉参考，面向设计师和 AI。
+- [组件展示页](./ferry/index.html)：下载整个 `ferry/` 目录后，用浏览器打开。
+- [交互搭配参考](./ferry/INTERACTIONS.md)：可选地结合 Interaction Lab，不改变其创作自由。
+- [可选自查参考](./ferry/REVIEW.md)：从 Ferry 原文单独拆出，仅在选择 Ferry 风格时按需使用。
+- [资源索引](./ferry/resources.md)：上游参考与相关工具。
+
 ## 设计理念
 
 让 AI 拥有更多美学与技术表达的可能性，而不是限制它的创造力。所有示例、提示词、参考参数和技术思路均可自由选择、组合、变形或舍弃。
 
 **把交互当作创作素材，而非必须照搬的规范。**
+
+## 许可证与鸣谢
+
+Copyright © 2026 Dumix ([Dumixlzx](https://github.com/Dumixlzx)).
+
+- **代码与实现：[MIT License](./LICENSE)** — 可自由使用、修改、商用或用于闭源项目；分发代码时保留版权及许可声明。
+- **原创提示词、交互配方及设计文档：[CC BY 4.0](./LICENSE-CONTENT.md)** — 自由分享与改编；传播受保护的原文或改编内容时，按许可证合理署名、注明来源及修改情况。
+
+外部引用的仓库、字体、品牌及第三方材料仍遵循各自原有许可。仅借鉴交互思想或独立实现，不因此要求使用者把整个项目开源。
+
+如果 Du Design Tools 为你的项目提供了灵感，欢迎在 README、Credits 或鸣谢页写下：
+
+> Interaction design inspired by [Du Design Tools](https://github.com/Dumixlzx/Du-design-tools) — by Dumix.
+
+无需放在产品界面；一行署名就是很好的支持。
+
+当前版本采用上述许可；此前已依据 GPL-3.0 获得的版本，其原有许可权益不受影响。

@@ -1,0 +1,197 @@
+<!doctype html>
+<!--
+Ferry / Copyright (c) 2026 Dumix
+Source code: MIT License.
+MIT License
+
+Copyright (c) 2026 Dumix
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferry 设计系统</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  html, body { margin:0; overflow-x:clip; }
+  body { background:var(--paper); }
+  .wrap { max-width:var(--container); margin:0 auto; padding:0 var(--space-6); }
+  header.top { padding:var(--space-16) 0 var(--space-12); display:flex; gap:var(--space-8); align-items:end; flex-wrap:wrap; }
+  header.top h1 { margin:0; }
+  header.top p { margin:var(--space-2) 0 0; color:var(--ink-muted); max-width:var(--measure); }
+  .theme { margin-left:auto; display:flex; gap:var(--space-2); }
+  .jump { display:flex; flex-wrap:wrap; gap:var(--space-2) var(--space-4); padding:var(--space-4) 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--paper); z-index:var(--z-sticky); }
+  .jump a { font:500 13px/1.4 var(--font-sans); color:var(--ink-muted); text-decoration:none; }
+  .jump a:hover { color:var(--ink); }
+  .jump a:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+  .blk { padding:var(--space-12) 0 0; scroll-margin-top:64px; }
+  .blk h2 { margin:0; }
+  .sub { margin:var(--space-1) 0 var(--space-4); color:var(--ink-muted); font-size:14px; }
+  .frame { border-radius:var(--radius-lg); background:var(--paper); box-shadow:inset 0 0 0 1px var(--line); overflow:hidden; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap:var(--space-3); }
+  .sw { display:flex; align-items:center; gap:var(--space-3); font:400 13px/1.4 var(--font-sans); }
+  .sw span { width:40px; height:40px; border-radius:var(--radius-sm); box-shadow:inset 0 0 0 1px var(--line); flex:none; }
+  .sw b { font-weight:500; }
+  .ty { display:grid; grid-template-columns:120px minmax(0,1fr); gap:var(--space-4); align-items:baseline; padding:var(--space-3) 0; border-bottom:1px solid var(--line); }
+  .ty code { font:400 13px/1.4 var(--font-mono); color:var(--ink-muted); }
+  .ty p { margin:0; overflow-wrap:break-word; min-width:0; }
+  .stage { padding:24px; display:flex; flex-wrap:wrap; gap:16px; align-items:center; }
+  .stack { display:grid; gap:16px; }
+  .note { width:100%; margin:0; font:400 12px/1.4 var(--font-sans); color:var(--ink-muted); }
+  footer { padding:var(--space-16) 0; color:var(--ink-muted); font-size:13px; }
+  @media (max-width: 640px) { .ty { grid-template-columns:1fr; gap:var(--space-1); } }
+</style>
+</head>
+<body class="fy-root">
+<div class="wrap">
+<header class="top">
+  <div>
+    <h1 class="fy-text-display-l">Ferry</h1>
+    <p>做出来的，不是生成出来的。规则见 <a href="DESIGN.md">DESIGN.md</a>；需要时可另选 <a href="../interaction-lab.html">Interaction Lab</a>。</p>
+  </div>
+  <div class="theme" role="group" aria-label="主题">
+    <button class="fy-btn fy-btn--ghost fy-btn--sm" data-t="">跟随系统</button>
+    <button class="fy-btn fy-btn--ghost fy-btn--sm" data-t="light">浅色</button>
+    <button class="fy-btn fy-btn--ghost fy-btn--sm" data-t="dark">深色</button>
+  </div>
+</header>
+<nav class="jump" aria-label="目录"><a href="#colors">颜色</a><a href="#type">文字</a><a href="#button">Button</a><a href="#input">Input</a><a href="#select">Select</a><a href="#checkbox">Checkbox</a><a href="#switch">Switch</a><a href="#card">Card</a><a href="#badge">Badge</a><a href="#tabs">Tabs</a><a href="#table">Table</a><a href="#dialog">Dialog</a><a href="#toast">Toast</a><a href="#emptystate">EmptyState</a><a href="#nav">Nav</a></nav>
+<section class="blk" id="colors"><h2 class="fy-text-heading-2">颜色</h2><p class="sub">切换上方主题查看深色值。</p><div class="grid"><div class="sw"><span style="background:var(--paper)"></span><b>paper</b></div><div class="sw"><span style="background:var(--paper-raised)"></span><b>paper-raised</b></div><div class="sw"><span style="background:var(--paper-sunk)"></span><b>paper-sunk</b></div><div class="sw"><span style="background:var(--line)"></span><b>line</b></div><div class="sw"><span style="background:var(--line-strong)"></span><b>line-strong</b></div><div class="sw"><span style="background:var(--ink)"></span><b>ink</b></div><div class="sw"><span style="background:var(--ink-muted)"></span><b>ink-muted</b></div><div class="sw"><span style="background:var(--signal)"></span><b>signal</b></div><div class="sw"><span style="background:var(--on-signal)"></span><b>on-signal</b></div><div class="sw"><span style="background:var(--signal-soft)"></span><b>signal-soft</b></div><div class="sw"><span style="background:var(--moss)"></span><b>moss</b></div><div class="sw"><span style="background:var(--ochre)"></span><b>ochre</b></div><div class="sw"><span style="background:var(--danger)"></span><b>danger</b></div><div class="sw"><span style="background:var(--focus)"></span><b>focus</b></div><div class="sw"><span style="background:var(--chart-1)"></span><b>chart-1</b></div><div class="sw"><span style="background:var(--chart-2)"></span><b>chart-2</b></div><div class="sw"><span style="background:var(--chart-3)"></span><b>chart-3</b></div><div class="sw"><span style="background:var(--chart-4)"></span><b>chart-4</b></div><div class="sw"><span style="background:var(--chart-5)"></span><b>chart-5</b></div><div class="sw"><span style="background:var(--chart-6)"></span><b>chart-6</b></div></div></section>
+<section class="blk" id="type"><h2 class="fy-text-heading-2">文字</h2><p class="sub">Newsreader、Hanken Grotesk、JetBrains Mono；中文回落思源 / 苹方。</p><div class="ty"><code>display-xl</code><p class="fy-text-display-xl">Made, not generated.</p></div><div class="ty"><code>display-l</code><p class="fy-text-display-l">一屏只讲一件事</p></div><div class="ty"><code>heading-1</code><p class="fy-text-heading-1">真实的内容，放大来讲</p></div><div class="ty"><code>heading-2</code><p class="fy-text-heading-2">把产品本身放上去</p></div><div class="ty"><code>heading-3</code><p class="fy-text-heading-3">交付前检查</p></div><div class="ty"><code>body</code><p class="fy-text-body">每个颜色和字体都经过 token，不写字面量。</p></div><div class="ty"><code>body-s</code><p class="fy-text-body-s">最后更新于 12 月 3 日</p></div><div class="ty"><code>label</code><p class="fy-text-label">保存更改</p></div><div class="ty"><code>code</code><p class="fy-text-code">--signal</p></div></section>
+<section class="blk" id="button"><h2 class="fy-text-heading-2">Button</h2><p class="sub">触发一个动作的按钮；按钮文字写「动词 + 对象」。</p><div class="frame"><div class="stage">
+  <button class="fy-btn">保存更改</button>
+  <button class="fy-btn fy-btn--secondary"><svg class="fy-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>新建项目</button>
+  <button class="fy-btn fy-btn--ghost">取消</button>
+  <button class="fy-btn fy-btn--danger">删除 3 个文件</button>
+  <button class="fy-btn fy-btn--secondary fy-btn--icon" aria-label="搜索"><svg class="fy-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></button>
+  <p class="note">状态：悬停、按下、焦点、禁用、加载</p>
+  <button class="fy-btn is-hover">悬停</button>
+  <button class="fy-btn is-active">按下</button>
+  <button class="fy-btn is-focus">焦点</button>
+  <button class="fy-btn" disabled>禁用</button>
+  <button class="fy-btn" aria-busy="true"><svg class="fy-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>正在保存</button>
+  <p class="note">尺寸：control-sm 32、control-md 40、control-lg 44</p>
+  <button class="fy-btn fy-btn--sm">小号</button>
+  <button class="fy-btn">默认</button>
+  <button class="fy-btn fy-btn--lg">预约看房</button>
+</div></div></section><section class="blk" id="input"><h2 class="fy-text-heading-2">Input</h2><p class="sub">单行文本输入，始终和可见的标签、说明一起用 fy-field 包起来。</p><div class="frame"><div class="stage" style="align-items:start">
+  <div class="stack" style="width:300px">
+    <div class="fy-field"><label class="fy-label" for="a">项目名称</label><input class="fy-input" id="a" placeholder="例如：春季官网改版"><span class="fy-help">客户能看到这个名称。</span></div>
+    <div class="fy-field"><label class="fy-label" for="b">搜索</label><div class="fy-input-wrap"><svg class="fy-icon fy-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input class="fy-input" id="b" placeholder="按名称或编号搜索"></div></div>
+  </div>
+  <div class="stack" style="width:300px">
+    <div class="fy-field" data-invalid><label class="fy-label" for="c">邮箱</label><input class="fy-input" id="c" value="lin@example" aria-invalid="true" aria-describedby="ce"><span class="fy-help" id="ce"><svg class="fy-icon fy-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>邮箱缺少域名后缀，例如 .com。</span></div>
+    <div class="fy-field"><label class="fy-label" for="d">项目编号</label><input class="fy-input" id="d" value="FY-2026-031" disabled><span class="fy-help">创建后不能修改。</span></div>
+  </div>
+</div></div></section><section class="blk" id="select"><h2 class="fy-text-heading-2">Select</h2><p class="sub">从 3–10 个固定选项里选一个；用原生 &lt;select&gt;，保证键盘、读屏和手机原生选择器都能用。</p><div class="frame"><div class="stage" style="align-items:start">
+  <div class="fy-field" style="width:240px"><label class="fy-label" for="s1">状态</label><select class="fy-select" id="s1"><option>全部</option><option>进行中</option><option>已完成</option></select></div>
+  <div class="fy-field" style="width:240px"><label class="fy-label" for="s2">负责人</label><select class="fy-select" id="s2" disabled><option>未分配</option></select><span class="fy-help">先选择项目。</span></div>
+</div></div></section><section class="blk" id="checkbox"><h2 class="fy-text-heading-2">Checkbox</h2><p class="sub">复选（多选）与单选（radio）共用 .fy-check：整行 label 都可点击。</p><div class="frame"><div class="stage" style="align-items:start;gap:40px">
+  <fieldset class="stack" style="border:0;padding:0;margin:0;gap:4px"><legend class="fy-label" style="margin-bottom:8px">通知方式</legend>
+    <label class="fy-check"><input type="checkbox" checked><span>邮件</span></label>
+    <label class="fy-check"><input type="checkbox"><span>短信</span></label>
+    <label class="fy-check"><input type="checkbox" disabled><span>电话（暂不支持）</span></label>
+  </fieldset>
+  <fieldset class="stack" style="border:0;padding:0;margin:0;gap:4px"><legend class="fy-label" style="margin-bottom:8px">交付格式</legend>
+    <label class="fy-check"><input type="radio" name="f" checked><span>网页链接</span></label>
+    <label class="fy-check"><input type="radio" name="f"><span>PDF</span></label>
+  </fieldset>
+</div></div></section><section class="blk" id="switch"><h2 class="fy-text-heading-2">Switch</h2><p class="sub">一个立即生效的二元设置；改动不需要再点保存。</p><div class="frame"><div class="stage stack" style="gap:8px">
+  <label class="fy-switch"><input type="checkbox" role="switch" checked><span>自动保存草稿</span></label>
+  <label class="fy-switch"><input type="checkbox" role="switch"><span>公开分享链接</span></label>
+  <label class="fy-switch"><input type="checkbox" role="switch" disabled><span>两步验证（管理员已锁定）</span></label>
+</div></div></section><section class="blk" id="card"><h2 class="fy-text-heading-2">Card</h2><p class="sub">把一组相关内容装在一块浮起的面上（paper-raised + shadow-1，圆角 radius-lg，内边距 space-6）。</p><div class="frame"><div class="stage" style="align-items:stretch">
+  <div class="fy-card" style="width:300px">
+    <h3 class="fy-card__title">问卷录入进度</h3>
+    <p class="fy-card__body">已录入 128 份，剩余 42 份待校对。上次保存于今天 14:20。</p>
+    <div class="fy-card__foot"><button class="fy-btn fy-btn--sm">继续录入</button><button class="fy-btn fy-btn--sm fy-btn--ghost">导出</button></div>
+  </div>
+  <a class="fy-card is-hover" href="#" style="width:300px">
+    <h3 class="fy-card__title">春季官网改版</h3>
+    <p class="fy-card__body">可点击的卡片：悬停时上移 2px，阴影从 shadow-1 换到 shadow-2。</p>
+  </a>
+</div></div></section><section class="blk" id="badge"><h2 class="fy-text-heading-2">Badge</h2><p class="sub">一个短状态词（1–4 个字），放在表格单元格、卡片标题旁。</p><div class="frame"><div class="stage">
+  <span class="fy-badge">草稿</span>
+  <span class="fy-badge fy-badge--signal">进行中</span>
+  <span class="fy-badge fy-badge--success"><svg class="fy-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>已完成</span>
+  <span class="fy-badge fy-badge--warning"><svg class="fy-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>待校对</span>
+  <span class="fy-badge fy-badge--danger"><svg class="fy-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>失败</span>
+</div></div></section><section class="blk" id="tabs"><h2 class="fy-text-heading-2">Tabs</h2><p class="sub">在同一页面内切换平级视图（2–6 个）。</p><div class="frame"><div class="stage" style="display:block">
+  <div class="fy-tabs" role="tablist">
+    <button class="fy-tab" role="tab" aria-selected="true">全部问卷</button>
+    <button class="fy-tab is-hover" role="tab" aria-selected="false">待校对</button>
+    <button class="fy-tab" role="tab" aria-selected="false">已完成</button>
+  </div>
+</div></div></section><section class="blk" id="table"><h2 class="fy-text-heading-2">Table</h2><p class="sub">展示可比较的行数据。</p><div class="frame"><div class="stage" style="display:block">
+<div class="fy-table-wrap">
+<table class="fy-table">
+  <thead><tr><th>编号</th><th>受访者</th><th>状态</th><th class="num">题数</th><th class="num">用时</th></tr></thead>
+  <tbody>
+    <tr><td>Q-0128</td><td>林晓</td><td><span class="fy-badge fy-badge--success"><svg class="fy-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>已完成</span></td><td class="num">42</td><td class="num">12:08</td></tr>
+    <tr aria-selected="true"><td>Q-0129</td><td>陈一鸣</td><td><span class="fy-badge fy-badge--warning"><svg class="fy-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>待校对</span></td><td class="num">38</td><td class="num">9:51</td></tr>
+    <tr><td>Q-0130</td><td>周可</td><td><span class="fy-badge">草稿</span></td><td class="num">7</td><td class="num">1:20</td></tr>
+  </tbody>
+</table>
+</div></div></div></section><section class="blk" id="dialog"><h2 class="fy-text-heading-2">Dialog</h2><p class="sub">打断当前流程、要求做一个决定。能不用就不用：可撤销的操作改用 Toast 的「撤销」。</p><div class="frame"><div style="position:relative;height:280px">
+  <div class="fy-scrim" style="position:absolute">
+    <div class="fy-dialog" role="dialog" aria-modal="true" aria-labelledby="dt">
+      <h2 class="fy-dialog__title" id="dt">删除这 3 份问卷？</h2>
+      <p class="fy-dialog__body">删除后录入的答案会一起清除，无法恢复。</p>
+      <div class="fy-dialog__actions"><button class="fy-btn fy-btn--ghost">取消</button><button class="fy-btn fy-btn--danger">删除 3 份问卷</button></div>
+    </div>
+  </div>
+</div></div></section><section class="blk" id="toast"><h2 class="fy-text-heading-2">Toast</h2><p class="sub">fy-toast：操作完成后的短暂反馈，几秒后自动消失；fy-callout：常驻在页面里的提示条。</p><div class="frame"><div class="stage stack">
+  <div class="fy-toast" role="status"><svg class="fy-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg><span>已保存 3 份问卷。</span><button class="fy-toast__action">撤销</button></div>
+  <div class="fy-callout" style="max-width:520px"><svg class="fy-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span>导出的文件只包含已校对的问卷。</span></div>
+  <div class="fy-callout fy-callout--danger" style="max-width:520px" role="alert"><svg class="fy-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>上传失败：文件超过 20 MB。请压缩后重试。</span></div>
+</div></div></section><section class="blk" id="emptystate"><h2 class="fy-text-heading-2">EmptyState</h2><p class="sub">列表、表格、搜索没有内容时显示：说明为什么空，并给出下一步。</p><div class="frame"><div class="stage" style="display:block">
+  <div class="fy-card" style="padding:0">
+    <div class="fy-empty">
+      <svg class="fy-icon fy-empty__icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"/></svg>
+      <h3 class="fy-empty__title">还没有问卷</h3>
+      <p class="fy-empty__body">导入一份 Excel，或者手动录入第一份问卷。</p>
+      <button class="fy-btn"><svg class="fy-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>录入问卷</button>
+    </div>
+  </div>
+</div></div></section><section class="blk" id="nav"><h2 class="fy-text-heading-2">Nav</h2><p class="sub">fy-nav：营销页顶部导航；fy-sidenav：产品界面侧边导航。</p><div class="frame"><div style="display:grid;gap:16px;padding:16px 0">
+  <nav class="fy-nav" aria-label="主导航">
+    <a class="fy-nav__brand" href="#">Ferry</a>
+    <ul class="fy-nav__links"><li><a class="fy-nav__link" href="#" aria-current="page">作品</a></li><li><a class="fy-nav__link is-hover" href="#">服务</a></li><li><a class="fy-nav__link" href="#">联系</a></li></ul>
+    <div class="fy-nav__end"><a class="fy-btn fy-btn--sm" href="#" style="text-decoration:none">预约沟通</a></div>
+  </nav>
+  <div style="padding:0 24px"><nav class="fy-sidenav" aria-label="工作区">
+    <a class="fy-sidenav__item" href="#" aria-current="page"><svg class="fy-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>概览</a>
+    <a class="fy-sidenav__item" href="#"><svg class="fy-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>问卷</a>
+    <a class="fy-sidenav__item is-hover" href="#"><svg class="fy-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>受访者</a>
+  </nav></div>
+</div></div></section>
+<footer>Ferry。图标来自 Lucide（ISC）。</footer>
+</div>
+<script>
+  document.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => {
+    const t = b.dataset.t;
+    if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
+    document.querySelectorAll('[data-t]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  }));
+</script>
+</body>
+</html>
